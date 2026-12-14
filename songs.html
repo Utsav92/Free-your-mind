@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Free Your Mind | Sacred Songs &amp; Bhajans</title>
+    <meta
+      name="description"
+      content="Listen to devotional chants, traditional bhajan & aarti lyrics, and sacred deity stories on Free Your Mind."
+    />
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon/favicon.svg" />
+    <link rel="icon" type="image/png" href="/assets/favicon/favicon-96x96.png" sizes="96x96" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&family=Hind+Devanagari:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/styles/songs.css" />
+  </head>
+  <body>
+    <main class="songs-page">
+      <header class="songs-header">
+        <a href="./" class="brand-link" aria-label="Free Your Mind 3D Darshan">
+          <img src="/assets/icons/logo.svg" alt="Free Your Mind" />
+          <span>Free Your Mind</span>
+        </a>
+
+        <nav class="header-nav">
+          <a href="./darshan.html?god=radhakrishna" class="nav-pill primary">3D Darshan</a>
+          <button type="button" class="nav-pill" id="songsLangBtn">EN / हि</button>
+          <button type="button" class="nav-pill" id="openUploadBtn">+ Add Song</button>
+        </nav>
+      </header>
+
+      <section class="songs-hero">
+        <p class="eyebrow">SACRED AUDIO ARCHIVE</p>
+        <h1>Bhajans, Chants &amp; Sacred Stories</h1>
+        <p class="subtitle" id="songsSubtitle">
+          Browse all devotional bhajans, aartis, chalisas, sacred chants, and bilingual deity narrations — or upload your own MP3 bhajans.
+        </p>
+
+        <div class="toolbar">
+          <input
+            type="search"
+            id="songsSearch"
+            class="search-input"
+            placeholder="Search by bhajan, mantra, deity, or lyrics..."
+            aria-label="Search songs"
+          />
+          <select id="deitySelect" class="deity-select" aria-label="Filter by deity">
+            <option value="all">All 12 Deities</option>
+          </select>
+        </div>
+
+        <div class="category-tabs" id="categoryTabs">
+          <button type="button" class="cat-tab active" data-category="all">All Tracks</button>
+          <button type="button" class="cat-tab" data-category="bhajan">Bhajans &amp; Aartis</button>
+          <button type="button" class="cat-tab" data-category="chanting">Sacred Chants</button>
+          <button type="button" class="cat-tab" data-category="narration">Stories</button>
+          <button type="button" class="cat-tab" data-favorite="true">Favorites</button>
+        </div>
+      </section>
+
+      <section class="upload-card" id="uploadCard" hidden>
+        <div class="upload-head">
+          <h2>Add Bhajan or Upload Audio</h2>
+          <button type="button" id="closeUploadBtn" aria-label="Close upload form">✕</button>
+        </div>
+        <form id="pageUploadForm" class="upload-form">
+          <div class="form-grid">
+            <input type="text" name="title" placeholder="Title (English) *" required />
+            <input type="text" name="titleHi" placeholder="शीर्षक (हिंदी - optional)" />
+            <select name="godId" id="pageUploadGod"></select>
+            <select name="category">
+              <option value="bhajan">Bhajan / Aarti</option>
+              <option value="chanting">Sacred Chant</option>
+              <option value="uploaded">Custom Upload</option>
+            </select>
+            <input type="file" name="audio" accept="audio/*" />
+          </div>
+          <input type="url" name="audioUrl" placeholder="Or paste external audio URL (optional if uploading file)" />
+          <div class="form-grid">
+            <textarea name="lyricsEn" rows="3" placeholder="English lyrics (optional)"></textarea>
+            <textarea name="lyricsHi" rows="3" placeholder="हिंदी बोल (वैकल्पिक)"></textarea>
+          </div>
+          <div class="form-footer">
+            <span id="pageUploadStatus" class="upload-status"></span>
+            <button type="submit" class="submit-btn">Save to Library</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="workspace-grid">
+        <div class="catalog-grid" id="catalogGrid"></div>
+
+        <aside class="lyrics-reader" id="lyricsReader">
+          <div class="reader-eyebrow">LYRICS &amp; DEVOTION</div>
+          <h2 id="readerTitle">Select a Bhajan or Chant</h2>
+          <p id="readerMeta" class="reader-meta">Click any track to listen and read English &amp; Hindi lyrics.</p>
+          <div id="readerActions" class="reader-actions"></div>
+          <pre id="readerLyrics" class="reader-lyrics"></pre>
+        </aside>
+      </section>
+    </main>
+
+    <footer class="sticky-player" id="stickyPlayer">
+      <div class="player-track">
+        <img id="playerThumb" src="/assets/images/radhakrishna-cover.jpg" alt="" />
+        <div>
+          <div id="playerTitle" class="player-title">Radha Krishna Maha Mantra</div>
+          <div id="playerSub" class="player-sub">Radha Krishna · chanting</div>
+        </div>
+      </div>
+
+      <div class="player-center">
+        <div class="player-buttons">
+          <button type="button" id="playerPrev" aria-label="Previous">⏮</button>
+          <button type="button" id="playerToggle" class="main-play" aria-label="Play or Pause">▶</button>
+          <button type="button" id="playerNext" aria-label="Next">⏭</button>
+        </div>
+        <div class="player-bar">
+          <span id="playerCurrent">0:00</span>
+          <input type="range" id="playerSeek" min="0" max="100" value="0" aria-label="Seek" />
+          <span id="playerDuration">0:00</span>
+        </div>
+      </div>
+
+      <div class="player-right">
+        <a id="openIn3DBtn" href="./darshan.html?god=radhakrishna" class="darshan-link">
+          Open 3D Darshan ↗
+        </a>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/scripts/songs.js"></script>
+  </body>
+</html>

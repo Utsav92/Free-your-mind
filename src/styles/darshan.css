@@ -1,0 +1,1285 @@
+:root {
+  --background: #f5f0e6;
+  --text: #25231f;
+  --gold: #a88954;
+  --gold-dark: #876c3d;
+  --gold-light: #c8ad78;
+  --gold-rgb: 168, 137, 84;
+  --serif: "Cormorant Garamond", Georgia, serif;
+  --body-serif: "Libre Baskerville", Georgia, serif;
+  --devanagari: "Hind Devanagari", sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--background);
+  color: var(--text);
+  font-family: var(--body-serif);
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+.background {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(circle at 16% 18%, rgba(200, 173, 120, 0.14), transparent 36%),
+    radial-gradient(circle at 82% 24%, rgba(168, 137, 84, 0.1), transparent 38%),
+    radial-gradient(circle at 60% 56%, rgba(255, 250, 238, 0.82), transparent 44%),
+    radial-gradient(circle at 78% 82%, rgba(214, 188, 133, 0.18), transparent 42%),
+    radial-gradient(circle at 18% 86%, rgba(200, 173, 120, 0.12), transparent 34%),
+    linear-gradient(120deg, #f5f0e6 0%, #f5f0e6 30%, #f3ecde 65%, #eee2c8 100%);
+}
+
+#scene {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+}
+
+#scene canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline: none;
+}
+
+body.ar-active > :not(#scene) {
+  visibility: hidden !important;
+}
+
+.brand {
+  position: fixed;
+  top: 24px;
+  left: 36px;
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--text);
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.brand img {
+  width: 34px;
+  height: 34px;
+  display: block;
+}
+
+.top-controls {
+  position: fixed;
+  top: 27px;
+  right: 29px;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.music-button,
+.language-button,
+.settings-button,
+.bell-button {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.music-button:hover,
+.language-button:hover,
+.settings-button:hover,
+.bell-button:hover {
+  transform: translateY(-2px);
+  border-color: rgba(var(--gold-rgb), 0.55);
+  box-shadow: 0 8px 24px rgba(var(--gold-rgb), 0.2);
+}
+
+.music-button.active,
+.bell-button.active,
+.settings-button.active {
+  border-color: rgba(var(--gold-rgb), 0.85);
+  background: rgba(255, 252, 245, 0.96);
+  box-shadow:
+    0 8px 26px rgba(var(--gold-rgb), 0.24),
+    0 0 0 2px rgba(var(--gold-rgb), 0.18);
+}
+
+.top-icon {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  display: block;
+  pointer-events: none;
+}
+
+.story-speech-button .top-icon {
+  width: 38px;
+  height: 28px;
+}
+
+/* Settings Popup */
+.settings-popup {
+  position: fixed;
+  top: 85px;
+  right: 35px;
+  width: 310px;
+  padding: 18px;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 18px;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.14),
+    0 0 0 1px rgba(255, 255, 255, 0.4);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px) scale(0.98);
+  pointer-events: none;
+  transition:
+    opacity 0.24s ease,
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0.24s ease;
+}
+
+.settings-popup.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.settings-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.settings-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.settings-badge {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: rgba(var(--gold-rgb), 0.14);
+  color: var(--gold-dark);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+}
+
+.settings-heading {
+  font-family: var(--serif);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.settings-close {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  background: rgba(248, 246, 239, 0.85);
+  color: rgba(37, 35, 31, 0.72);
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.settings-close:hover {
+  background: rgba(var(--gold-rgb), 0.14);
+  color: var(--text);
+}
+
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px;
+  margin-bottom: 10px;
+  border-radius: 13px;
+  background: rgba(248, 246, 239, 0.8);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.setting-row:last-child {
+  margin-bottom: 0;
+}
+
+.setting-row[hidden] {
+  display: none;
+}
+
+.setting-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.setting-name {
+  font-family: var(--serif);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 2px;
+}
+
+.setting-description {
+  font-family: var(--body-serif);
+  font-size: 11px;
+  line-height: 1.4;
+  color: rgba(37, 35, 31, 0.62);
+}
+
+.toggle {
+  position: relative;
+  display: inline-block;
+  width: 48px;
+  height: 27px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.toggle input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.toggle-slider {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: #d5d2cb;
+  transition: background-color 0.25s ease;
+}
+
+.toggle-slider::before {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 3px;
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.16);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.toggle input:checked + .toggle-slider {
+  background: var(--gold);
+}
+
+.toggle input:checked + .toggle-slider::before {
+  transform: translateX(21px);
+}
+
+.reset-view-button {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: 11px;
+  border: 1px solid rgba(var(--gold-rgb), 0.32);
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--gold-dark);
+  font-size: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.reset-view-button:hover {
+  background: var(--gold);
+  color: #fff;
+  border-color: var(--gold);
+  transform: rotate(-25deg);
+}
+
+/* Deity Info Panel */
+.god-info {
+  position: fixed;
+  left: 7%;
+  top: 48%;
+  transform: translateY(-50%);
+  width: 370px;
+  z-index: 15;
+  pointer-events: none;
+  transition: opacity 0.28s ease;
+}
+
+.god-info.fading {
+  opacity: 0.35;
+}
+
+.god-title {
+  font-family: var(--body-serif);
+  font-size: 13px;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+
+.god-title.hindi-display {
+  font-family: var(--devanagari);
+  font-size: 17px;
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0.6px;
+}
+
+.god-name {
+  font-family: var(--body-serif);
+  font-size: clamp(34px, 2.4vw, 64px);
+  font-weight: 400;
+  line-height: 0.95;
+  color: var(--text);
+  margin-bottom: 18px;
+}
+
+.god-name.hindi-display {
+  font-family: var(--devanagari);
+  font-size: clamp(30px, 2.4vw, 52px);
+  line-height: 1.05;
+}
+
+.god-description {
+  max-width: 360px;
+  font-family: var(--body-serif);
+  font-size: 14px;
+  line-height: 1.8;
+  color: rgba(30, 30, 30, 0.62);
+  margin-bottom: 24px;
+}
+
+.god-description.hindi-display {
+  font-family: var(--devanagari);
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.details {
+  width: 100%;
+}
+
+.detail-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 11px 0;
+  border-top: 1px solid rgba(0, 0, 0, 0.09);
+}
+
+.detail-label {
+  width: 105px;
+  flex-shrink: 0;
+  font-family: var(--body-serif);
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.6px;
+  color: var(--gold-dark);
+  padding-top: 2px;
+}
+
+.detail-label.hindi-display {
+  font-family: var(--devanagari);
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0.2px;
+  padding-top: 0;
+}
+
+.detail-value {
+  flex: 1;
+  font-family: var(--body-serif);
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: rgba(30, 30, 30, 0.72);
+}
+
+.detail-value.hindi-display {
+  font-family: var(--devanagari);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* Right Devotional Ritual Stack */
+.virtual-diya-container {
+  position: fixed;
+  right: 27px;
+  bottom: 28px;
+  z-index: 35;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.virtual-diya-button {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  border: 1px solid rgba(var(--gold-rgb), 0.28);
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow:
+    0 5px 16px rgba(57, 43, 20, 0.1),
+    0 1px 3px rgba(255, 255, 255, 0.8) inset;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.virtual-diya-button:hover:not(:disabled) {
+  transform: translateY(-2px) scale(1.04);
+  border-color: rgba(var(--gold-rgb), 0.7);
+  box-shadow: 0 8px 24px rgba(var(--gold-rgb), 0.22);
+}
+
+.virtual-diya-button.active {
+  border-color: rgba(var(--gold-rgb), 0.9);
+  background: rgba(255, 249, 234, 0.96);
+  box-shadow:
+    0 8px 24px rgba(var(--gold-rgb), 0.28),
+    0 0 0 3px rgba(var(--gold-rgb), 0.18);
+}
+
+.flower-offering-button {
+  border-color: rgba(196, 92, 119, 0.35);
+  color: #a84d68;
+}
+
+.flower-offering-button.active {
+  border-color: rgba(196, 92, 119, 0.78);
+  background: rgba(255, 242, 246, 0.95);
+  box-shadow:
+    0 8px 24px rgba(196, 92, 119, 0.24),
+    0 0 0 3px rgba(196, 92, 119, 0.15);
+}
+
+.virtual-diya-icon {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  display: block;
+  pointer-events: none;
+}
+
+.virtual-diya-button.active .diya-spin {
+  animation: diyaIconSpin 1s ease;
+}
+
+.flower-offering-button.active .virtual-diya-icon {
+  animation: flowerIconFloat 0.9s ease infinite;
+}
+
+.virtual-diya-button.ringing .virtual-diya-icon {
+  animation: bellRing 0.65s ease;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Bottom Deity Carousel */
+.god-selector {
+  position: fixed;
+  left: 50%;
+  bottom: 25px;
+  transform: translateX(-50%);
+  z-index: 25;
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  max-width: 90vw;
+  padding: 12px 6px 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.god-selector::-webkit-scrollbar {
+  display: none;
+}
+
+.god-card {
+  position: relative;
+  width: 92px;
+  height: 104px;
+  flex-shrink: 0;
+  border-radius: 6px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  background: #e9e7e1;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  cursor: pointer;
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.god-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(var(--gold-rgb), 0.65);
+}
+
+.god-card.active {
+  width: 112px;
+  height: 125px;
+  border-color: rgba(var(--gold-rgb), 0.85);
+  transform: translateY(-7px);
+  box-shadow:
+    0 12px 40px rgba(0, 0, 0, 0.15),
+    0 0 0 1px rgba(var(--gold-rgb), 0.1);
+}
+
+.god-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.god-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(14, 10, 6, 0.88) 0%,
+    rgba(14, 10, 6, 0.36) 36%,
+    rgba(0, 0, 0, 0.02) 66%
+  );
+  pointer-events: none;
+}
+
+.card-name {
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  bottom: 7px;
+  z-index: 2;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.15;
+  text-align: center;
+  color: #f0c76d;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.75);
+}
+
+.god-card.active .card-name {
+  color: #f6d98a;
+  font-size: 12px;
+}
+
+/* Transition & Loader Overlays */
+.transition {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(245, 240, 230, 0.55);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.transition.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.model-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: rgba(245, 240, 230, 0.62);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.model-loader.show {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.model-loader-card {
+  position: relative;
+  width: 114px;
+  height: 114px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(var(--gold-rgb), 0.3);
+  box-shadow: 0 18px 42px rgba(57, 43, 20, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.model-loader-ring {
+  position: absolute;
+  inset: 8px;
+  border-radius: 50%;
+  border: 2.5px solid rgba(var(--gold-rgb), 0.18);
+  border-top-color: var(--gold);
+  animation: loaderSpin 1.2s linear infinite;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.model-loader-icon {
+  width: 46px;
+  height: 46px;
+  object-fit: contain;
+  animation: loaderIconCounterSpin 1.2s linear infinite;
+}
+
+.model-loader-text {
+  font-family: var(--serif);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--gold-dark);
+}
+
+@keyframes bellRing {
+  0% {
+    transform: rotate(0deg);
+  }
+  20% {
+    transform: rotate(14deg);
+  }
+  40% {
+    transform: rotate(-14deg);
+  }
+  60% {
+    transform: rotate(11deg);
+  }
+  78% {
+    transform: rotate(-9deg);
+  }
+  90% {
+    transform: rotate(5deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes diyaIconSpin {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    transform: rotate(180deg) scale(1.14);
+  }
+  100% {
+    transform: rotate(360deg) scale(1);
+  }
+}
+
+@keyframes loaderSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes loaderIconCounterSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes flowerIconFloat {
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+  45% {
+    transform: scale(1.18) rotate(-12deg);
+  }
+}
+
+/* Bhajans & Songs Drawer Button & Panel */
+.songs-drawer-button {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  background: rgba(255, 255, 255, 0.82);
+  color: var(--gold-dark);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.songs-drawer-button:hover {
+  transform: translateY(-2px);
+  border-color: rgba(var(--gold-rgb), 0.55);
+  box-shadow: 0 8px 24px rgba(var(--gold-rgb), 0.2);
+}
+
+.songs-drawer-button.active {
+  border-color: rgba(var(--gold-rgb), 0.85);
+  background: rgba(255, 252, 245, 0.96);
+  box-shadow:
+    0 8px 26px rgba(var(--gold-rgb), 0.24),
+    0 0 0 2px rgba(var(--gold-rgb), 0.18);
+}
+
+.top-icon-svg {
+  width: 24px;
+  height: 24px;
+  pointer-events: none;
+}
+
+.songs-drawer {
+  position: fixed;
+  top: 90px;
+  right: 29px;
+  bottom: 24px;
+  width: min(430px, calc(100vw - 32px));
+  z-index: 105;
+  display: flex;
+  flex-direction: column;
+  padding: 18px;
+  border-radius: 18px;
+  background: rgba(255, 252, 245, 0.94);
+  border: 1px solid rgba(var(--gold-rgb), 0.25);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow:
+    0 24px 60px rgba(37, 35, 31, 0.18),
+    0 0 0 1px rgba(255, 255, 255, 0.5);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(24px);
+  pointer-events: none;
+  transition:
+    opacity 0.25s ease,
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0.25s ease;
+}
+
+.songs-drawer.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(0);
+  pointer-events: auto;
+}
+
+.songs-drawer-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.songs-drawer-eyebrow {
+  font-family: var(--serif);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold-dark);
+}
+
+.songs-drawer-title {
+  font-family: var(--serif);
+  font-size: 23px;
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--text);
+}
+
+.songs-drawer-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.songs-full-link,
+.songs-add-toggle {
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 9px;
+  border: 1px solid rgba(var(--gold-rgb), 0.32);
+  background: rgba(248, 244, 234, 0.9);
+  color: var(--gold-dark);
+  font-family: var(--serif);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.songs-full-link:hover,
+.songs-add-toggle:hover,
+.songs-add-toggle.active {
+  background: var(--gold);
+  color: #fff;
+}
+
+.songs-now-playing {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(247, 241, 227, 0.95), rgba(238, 226, 200, 0.65));
+  border: 1px solid rgba(var(--gold-rgb), 0.25);
+}
+
+.now-playing-badge {
+  display: inline-block;
+  font-family: var(--serif);
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--gold-dark);
+  margin-bottom: 2px;
+}
+
+.now-playing-title {
+  font-family: var(--serif);
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.now-playing-artist {
+  font-size: 11px;
+  color: rgba(37, 35, 31, 0.62);
+  margin-top: 2px;
+}
+
+.now-playing-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.player-icon-btn,
+.player-play-btn {
+  border: 1px solid rgba(var(--gold-rgb), 0.35);
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--gold-dark);
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.player-icon-btn {
+  width: 32px;
+  height: 32px;
+  font-size: 13px;
+}
+
+.player-play-btn {
+  width: 38px;
+  height: 38px;
+  font-size: 14px;
+  background: var(--gold);
+  color: #fff;
+  border-color: var(--gold);
+}
+
+.player-icon-btn:hover,
+.player-play-btn:hover {
+  transform: scale(1.06);
+}
+
+.player-icon-btn.active {
+  background: var(--gold);
+  color: #fff;
+}
+
+.now-playing-progress {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10px;
+  color: rgba(37, 35, 31, 0.65);
+}
+
+.now-playing-progress input[type="range"] {
+  flex: 1;
+  accent-color: var(--gold);
+  cursor: pointer;
+}
+
+.songs-upload-form {
+  margin-top: 10px;
+  padding: 12px;
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(var(--gold-rgb), 0.25);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.songs-upload-form[hidden] {
+  display: none;
+}
+
+.upload-form-title {
+  font-family: var(--serif);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--gold-dark);
+}
+
+.upload-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.songs-upload-form input,
+.songs-upload-form select,
+.songs-upload-form textarea {
+  width: 100%;
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  background: #fffdf8;
+  font-family: inherit;
+  font-size: 11px;
+  color: var(--text);
+}
+
+.upload-form-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.upload-status {
+  font-size: 11px;
+  color: var(--gold-dark);
+}
+
+.upload-submit-btn {
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: none;
+  background: var(--gold);
+  color: #fff;
+  font-family: var(--serif);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.songs-lyrics-panel {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(var(--gold-rgb), 0.22);
+  max-height: 155px;
+  overflow-y: auto;
+}
+
+.songs-lyrics-panel[hidden] {
+  display: none;
+}
+
+.lyrics-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--serif);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gold-dark);
+  margin-bottom: 6px;
+}
+
+.lyrics-panel-head button {
+  border: none;
+  background: transparent;
+  font-size: 12px;
+}
+
+.lyrics-panel-body {
+  font-family: var(--body-serif);
+  font-size: 11.5px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  color: rgba(37, 35, 31, 0.84);
+}
+
+.songs-filters {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.drawer-search {
+  width: 100%;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  background: rgba(255, 255, 255, 0.88);
+  font-family: inherit;
+  font-size: 12px;
+  color: var(--text);
+  outline: none;
+}
+
+.drawer-search:focus {
+  border-color: var(--gold);
+}
+
+.drawer-filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.filter-pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(var(--gold-rgb), 0.25);
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--gold-dark);
+  font-family: var(--serif);
+  font-size: 11.5px;
+  font-weight: 600;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.filter-pill.active {
+  background: var(--gold);
+  color: #fff;
+  border-color: var(--gold);
+}
+
+.songs-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding-right: 3px;
+}
+
+.song-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 10px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.song-item.playing {
+  border-color: rgba(var(--gold-rgb), 0.7);
+  background: rgba(255, 249, 234, 0.96);
+}
+
+.song-item-play {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(var(--gold-rgb), 0.35);
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--gold-dark);
+  font-size: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.song-item.playing .song-item-play {
+  background: var(--gold);
+  color: #fff;
+}
+
+.song-item-info {
+  flex: 1;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.song-item-title {
+  font-family: var(--serif);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.song-item-sub {
+  font-size: 10.5px;
+  color: rgba(37, 35, 31, 0.6);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.song-item-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.song-action-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: rgba(37, 35, 31, 0.45);
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.song-action-btn.fav-active {
+  color: #c44569;
+}
+
+.song-action-btn:hover {
+  background: rgba(var(--gold-rgb), 0.12);
+  color: var(--gold-dark);
+}
+
+.offerings-footer {
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--gold-dark);
+}
+
+.offerings-label {
+  font-family: var(--serif);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}

@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Free Your Mind | Divine Darshan</title>
+    <meta
+      name="description"
+      content="Explore immersive 3D darshan of Hindu deities with Free Your Mind, a digital experience rooted in devotion and spirituality."
+    />
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon/favicon.svg" />
+    <link rel="icon" type="image/png" href="/assets/favicon/favicon-96x96.png" sizes="96x96" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&family=Hind+Devanagari:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/styles/darshan.css" />
+    <link rel="stylesheet" href="/src/styles/darshan-breakpoints.css" />
+  </head>
+  <body>
+    <div class="background" aria-hidden="true"></div>
+    <div id="scene"></div>
+
+    <a class="brand" href="./" aria-label="Free Your Mind Darshan">
+      <img src="/assets/icons/logo.svg" alt="Free Your Mind" />
+      <span>Free Your Mind</span>
+    </a>
+
+    <div class="top-controls">
+      <button
+        type="button"
+        class="language-button"
+        id="languageButton"
+        aria-label="Switch language"
+        title="Switch Language"
+      >
+        <img
+          src="/assets/icons/en.webp"
+          alt="English"
+          class="top-icon"
+          id="languageIcon"
+        />
+      </button>
+
+      <button
+        type="button"
+        class="bell-button story-speech-button"
+        id="storySpeechButton"
+        aria-label="Story"
+        title="Story"
+      >
+        <img
+          src="/assets/icons/speak.webp"
+          alt="Story"
+          class="top-icon"
+        />
+      </button>
+
+      <button
+        type="button"
+        class="settings-button"
+        id="settingsButton"
+        aria-label="Open settings"
+        title="Settings"
+        aria-expanded="false"
+        aria-controls="settingsPopup"
+      >
+        <img
+          src="/assets/icons/settings.webp"
+          alt="Settings"
+          class="top-icon"
+        />
+      </button>
+
+      <button
+        type="button"
+        class="music-button"
+        id="musicButton"
+        aria-label="Toggle Chanting"
+        title="Chanting"
+      >
+        <img
+          src="/assets/icons/play.webp"
+          alt="Play chanting"
+          class="top-icon"
+          id="musicIcon"
+        />
+      </button>
+
+      <button
+        type="button"
+        class="songs-drawer-button"
+        id="songsDrawerButton"
+        aria-label="Open Bhajans & Songs"
+        title="Bhajans & Songs"
+        aria-expanded="false"
+        aria-controls="songsDrawer"
+      >
+        <svg viewBox="0 0 24 24" class="top-icon-svg" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+          <path d="M9 18V5l12-2v13" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="6" cy="18" r="3" />
+          <circle cx="18" cy="16" r="3" />
+        </svg>
+      </button>
+    </div>
+
+    <aside
+      class="songs-drawer"
+      id="songsDrawer"
+      role="dialog"
+      aria-labelledby="songsDrawerTitle"
+    >
+      <div class="songs-drawer-header">
+        <div>
+          <p class="songs-drawer-eyebrow" id="songsDrawerEyebrow">SACRED AUDIO LIBRARY</p>
+          <h2 class="songs-drawer-title" id="songsDrawerTitle">Bhajans &amp; Songs</h2>
+        </div>
+        <div class="songs-drawer-header-actions">
+          <a href="./songs.html" class="songs-full-link" id="songsFullLink" title="Open Full Library">
+            Library ↗
+          </a>
+          <button type="button" class="songs-add-toggle" id="songsAddToggle">+ Add</button>
+          <button
+            type="button"
+            class="settings-close"
+            id="songsDrawerClose"
+            aria-label="Close songs drawer"
+          >
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <div class="songs-now-playing" id="songsNowPlaying">
+        <div class="now-playing-meta">
+          <span class="now-playing-badge" id="nowPlayingBadge">Radha Krishna</span>
+          <div class="now-playing-title" id="nowPlayingTitle">Radha Krishna Chant</div>
+          <div class="now-playing-artist" id="nowPlayingArtist">chanting</div>
+        </div>
+        <div class="now-playing-controls">
+          <button type="button" class="player-icon-btn" id="drawerPrevBtn" aria-label="Previous song" title="Previous">⏮</button>
+          <button type="button" class="player-play-btn" id="drawerPlayBtn" aria-label="Play or Pause">▶</button>
+          <button type="button" class="player-icon-btn" id="drawerNextBtn" aria-label="Next song" title="Next">⏭</button>
+          <button type="button" class="player-icon-btn" id="drawerLyricsBtn" aria-label="Toggle lyrics" title="Lyrics">ॐ</button>
+        </div>
+        <div class="now-playing-progress">
+          <span id="drawerTimeCurrent">0:00</span>
+          <input type="range" id="drawerSeekBar" min="0" max="100" value="0" aria-label="Seek audio" />
+          <span id="drawerTimeDuration">0:00</span>
+        </div>
+      </div>
+
+      <form class="songs-upload-form" id="songsUploadForm" hidden>
+        <div class="upload-form-title">Add Bhajan / Upload MP3</div>
+        <div class="upload-grid">
+          <input type="text" name="title" placeholder="Song title (English) *" required />
+          <input type="text" name="titleHi" placeholder="शीर्षक (हिंदी - optional)" />
+          <select name="godId" id="uploadGodSelect"></select>
+          <select name="category">
+            <option value="bhajan">Bhajan / Aarti</option>
+            <option value="chanting">Chanting / Mantra</option>
+            <option value="uploaded">Custom Upload</option>
+          </select>
+        </div>
+        <input type="file" name="audio" accept="audio/*" />
+        <input type="url" name="audioUrl" placeholder="Or paste external audio URL (optional if uploading file)" />
+        <textarea name="lyricsEn" rows="2" placeholder="Lyrics in English (optional)"></textarea>
+        <textarea name="lyricsHi" rows="2" placeholder="गीत के बोल हिंदी में (वैकल्पिक)"></textarea>
+        <div class="upload-form-actions">
+          <span class="upload-status" id="uploadStatus"></span>
+          <button type="submit" class="upload-submit-btn">Save Song</button>
+        </div>
+      </form>
+
+      <div class="songs-lyrics-panel" id="songsLyricsPanel" hidden>
+        <div class="lyrics-panel-head">
+          <span id="lyricsPanelTitle">Lyrics</span>
+          <button type="button" id="lyricsCloseBtn" aria-label="Close lyrics">✕</button>
+        </div>
+        <pre class="lyrics-panel-body" id="lyricsPanelBody"></pre>
+      </div>
+
+      <div class="songs-filters">
+        <input
+          type="search"
+          id="drawerSearchInput"
+          class="drawer-search"
+          placeholder="Search bhajans, mantras, deities..."
+          aria-label="Search songs"
+        />
+        <div class="drawer-filter-pills" id="drawerFilterPills">
+          <button type="button" class="filter-pill active" data-scope="current">Current Deity</button>
+          <button type="button" class="filter-pill" data-scope="all">All Deities</button>
+          <button type="button" class="filter-pill" data-category="bhajan">Bhajans</button>
+          <button type="button" class="filter-pill" data-category="chanting">Chants</button>
+          <button type="button" class="filter-pill" data-category="narration">Stories</button>
+          <button type="button" class="filter-pill" data-favorite="true">Favorites</button>
+        </div>
+      </div>
+
+      <div class="songs-list" id="drawerSongsList" role="list"></div>
+
+      <div class="offerings-footer" id="offeringsFooter">
+        <span class="offerings-label" id="offeringsLabel">Devotion Recorded:</span>
+        <span class="offerings-stat" id="offeringsStats">🪔 0 · 🌸 0 · 🔔 0 · 🐚 0</span>
+      </div>
+    </aside>
+
+    <aside
+      class="settings-popup"
+      id="settingsPopup"
+      role="dialog"
+      aria-labelledby="settingsTitle"
+    >
+      <div class="settings-header">
+        <div class="settings-title-wrap">
+          <span class="settings-badge" aria-hidden="true">⚙</span>
+          <h2 class="settings-heading" id="settingsTitle">Settings</h2>
+        </div>
+        <button
+          type="button"
+          class="settings-close"
+          id="settingsClose"
+          aria-label="Close settings"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-copy">
+          <div class="setting-name" id="autoRotateName">Auto Rotate</div>
+          <div class="setting-description" id="autoRotateDescription">
+            Rotate the divine model automatically
+          </div>
+        </div>
+        <label class="toggle" aria-label="Auto Rotate">
+          <input type="checkbox" id="autoRotateToggle" />
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-copy">
+          <div class="setting-name" id="fullscreenName">Fullscreen</div>
+          <div class="setting-description" id="fullscreenDescription">
+            View the divine experience in fullscreen
+          </div>
+        </div>
+        <label class="toggle" aria-label="Fullscreen">
+          <input type="checkbox" id="fullscreenToggle" />
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+
+      <div class="setting-row" id="arSettingRow" hidden>
+        <div class="setting-copy">
+          <div class="setting-name" id="arPlacementName">AR Placement</div>
+          <div class="setting-description" id="arPlacementDescription">
+            Place the divine murti in your space
+          </div>
+        </div>
+        <label class="toggle" aria-label="AR Placement">
+          <input type="checkbox" id="arPlacementToggle" />
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-copy">
+          <div class="setting-name" id="resetViewName">Reset View</div>
+          <div class="setting-description" id="resetViewDescription">
+            Reset the model and camera to the default view
+          </div>
+        </div>
+        <button
+          type="button"
+          class="reset-view-button"
+          id="resetViewButton"
+          aria-label="Reset View"
+          title="Reset View"
+        >
+          ↻
+        </button>
+      </div>
+    </aside>
+
+    <section class="god-info" id="godInfo" aria-live="polite">
+      <div class="god-title" id="godTitle">THE DIVINE COUPLE</div>
+      <h1 class="god-name" id="godName">Radha Krishna</h1>
+      <p class="god-description" id="godDescription">
+        Radha and Krishna represent the eternal bond of divine love, devotion and spiritual unity.
+      </p>
+      <div class="details" id="details"></div>
+    </section>
+
+    <div class="virtual-diya-container">
+      <button
+        type="button"
+        class="virtual-diya-button"
+        id="virtualDiyaButton"
+        aria-label="Offer Diya"
+        title="Offer Diya"
+      >
+        <img
+          src="/assets/icons/diya.webp"
+          alt="Offer Diya"
+          class="virtual-diya-icon diya-spin"
+        />
+        <span class="sr-only" id="virtualDiyaButtonText">Offer Diya</span>
+      </button>
+
+      <button
+        type="button"
+        class="virtual-diya-button flower-offering-button"
+        id="flowerOfferingButton"
+        aria-label="Offer Flowers"
+        title="Offer Flowers"
+      >
+        <img
+          src="/assets/icons/flower.webp"
+          alt="Offer Flowers"
+          class="virtual-diya-icon"
+        />
+        <span class="sr-only" id="flowerOfferingButtonText">Offer Flowers</span>
+      </button>
+
+      <button
+        type="button"
+        class="virtual-diya-button"
+        id="templeBellButton"
+        aria-label="Temple Bell"
+        title="Temple Bell"
+      >
+        <img
+          src="/assets/icons/bell.webp"
+          alt="Temple Bell"
+          class="virtual-diya-icon"
+        />
+        <span class="sr-only" id="templeBellButtonText">Temple Bell</span>
+      </button>
+
+      <button
+        type="button"
+        class="virtual-diya-button"
+        id="fastBellButton"
+        aria-label="Pooja Bell"
+        title="Pooja Bell"
+      >
+        <img
+          src="/assets/icons/ganti.webp"
+          alt="Pooja Bell"
+          class="virtual-diya-icon"
+        />
+        <span class="sr-only" id="fastBellButtonText">Pooja Bell</span>
+      </button>
+
+      <button
+        type="button"
+        class="virtual-diya-button"
+        id="shankhButton"
+        aria-label="Shankh Sound"
+        title="Shankh Sound"
+      >
+        <img
+          src="/assets/icons/shankh.webp"
+          alt="Shankh Sound"
+          class="virtual-diya-icon"
+        />
+        <span class="sr-only" id="shankhButtonText">Shankh Sound</span>
+      </button>
+    </div>
+
+    <nav class="god-selector" id="godSelector" aria-label="Select deity"></nav>
+
+    <div class="transition" id="transitionOverlay" aria-hidden="true"></div>
+
+    <div class="model-loader" id="modelLoader" role="status" aria-live="polite">
+      <div class="model-loader-card">
+        <div class="model-loader-ring">
+          <img
+            src="/assets/icons/diya.webp"
+            alt=""
+            class="model-loader-icon"
+          />
+        </div>
+      </div>
+      <div class="model-loader-text" id="modelLoaderText">Loading Divine Darshan...</div>
+    </div>
+
+    <script type="module" src="/src/scripts/darshan.js"></script>
+  </body>
+</html>
