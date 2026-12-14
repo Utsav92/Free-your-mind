@@ -6,6 +6,7 @@ import express from "express";
 import cors from "cors";
 import multer from "multer";
 import { gods } from "../src/data/gods.js";
+import { allCollections } from "../src/data/collections.js";
 import { ensureDb, readDb, updateDb } from "./db.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -122,7 +123,8 @@ app.post("/api/songs", (req, res) => {
     const lyricsHi = String(body.lyricsHi || "").trim();
     const externalUrl = String(body.audioUrl || "").trim();
 
-    const deity = gods.find((g) => g.id === godId) || gods[8];
+    const deity =
+      allCollections.find((g) => g.id === godId) || gods[8];
     const audioUrl = req.file
       ? `/uploads/${req.file.filename}`
       : externalUrl || deity.music;

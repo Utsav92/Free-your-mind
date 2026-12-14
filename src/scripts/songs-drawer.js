@@ -1,3 +1,4 @@
+import { allCollections } from "../data/collections.js";
 import { gods } from "../data/gods.js";
 import {
   createSong,
@@ -63,10 +64,10 @@ export function createSongsDrawerController({
   let searchQuery = "";
   let isSeeking = false;
 
-  // Populate deity dropdown in upload form
+  // Populate deity/collection dropdown in upload form
   if (uploadGodSelect) {
     uploadGodSelect.innerHTML = "";
-    gods.forEach((g) => {
+    allCollections.forEach((g) => {
       const opt = document.createElement("option");
       opt.value = g.id;
       opt.textContent = g.name;

@@ -338,6 +338,36 @@ export const seedSongs = [
     lyricsHi:
       "इतना तो करना स्वामी जब प्राण तन से निकले\nगोविंद नाम लेकर फिर प्राण तन से निकले\n\nश्री गंगा जी का तट हो यमुना का बंसी वट हो\nमेरा सांवला निकट हो जब प्राण तन से निकले",
   },
+  {
+    id: "bhajan-shri-krishna-govind-hare",
+    godId: "radhakrishna",
+    godName: "Radha Krishna",
+    godNameHi: "राधा कृष्ण",
+    title: "Shri Krishna Govind Hare Murari",
+    titleHi: "श्री कृष्ण गोविंद हरे मुरारी",
+    category: "bhajan",
+    audioUrl: "/assets/chanting/radhakrishna.mp3",
+    hasLyrics: true,
+    lyricsEn:
+      "Shri Krishna Govind Hare Murari\nHe Nath Narayana Vasudeva\n\nPituh Matuh Swami Sakha Hamare\nHe Nath Narayana Vasudeva",
+    lyricsHi:
+      "श्री कृष्ण गोविंद हरे मुरारी\nहे नाथ नारायण वासुदेवा\n\nपितु मात स्वामी सखा हमारे\nहे नाथ नारायण वासुदेवा",
+  },
+  {
+    id: "bhajan-bansi-bajegi-radha-nachegi",
+    godId: "radhakrishna",
+    godName: "Radha Krishna",
+    godNameHi: "राधा कृष्ण",
+    title: "Bansi Bajegi Radha Nachegi",
+    titleHi: "बंसी बजेगी राधा नाचेगी",
+    category: "bhajan",
+    audioUrl: "/assets/chanting/radhakrishna.mp3",
+    hasLyrics: true,
+    lyricsEn:
+      "Bansi Bajegi Radha Nachegi\nVrindavan Mein Holi Khelegi\n\nKanha Bajaye Bansuriya Pyari\nNaache Sang Sakhiyan Braj Ki Nari",
+    lyricsHi:
+      "बंसी बजेगी राधा नाचेगी\nवृंदावन में होली खेलेगी\n\nकान्हा बजाए बाँसुरिया प्यारी\nनाचे संग सखियाँ ब्रज की नारी",
+  },
 
   // --- GANESHA ---
   {
@@ -506,6 +536,36 @@ export const seedSongs = [
       "Har Har Shambhu Shambhu Shambhu\nShiva Mahadeva Shambhu Shambhu\n\nKarpura Gauram Karunavataram\nSansara Saram Bhujagendra Haram",
     lyricsHi:
       "हर हर शंभू शंभू शंभू\nशिव महादेवा शंभू शंभू\n\nकर्पूरगौरं करुणावतारं\nसंसारसारं भुजगेन्द्रहारम्",
+  },
+  {
+    id: "bhajan-shiv-panchakshara-stotram",
+    godId: "shiva",
+    godName: "Shiva",
+    godNameHi: "शिव",
+    title: "Shiv Panchakshara Stotram (Nagendra Haraya)",
+    titleHi: "शिव पंचाक्षर स्तोत्रम् (नागेन्द्रहाराय)",
+    category: "bhajan",
+    audioUrl: "/assets/chanting/shiva.mp3",
+    hasLyrics: true,
+    lyricsEn:
+      "Nagendra-Haraya Trilochanaya\nBhasmanga-Ragaya Maheshvaraya\nNityaya Shuddhaya Digambaraya\nTasmai Na-Karaya Namah Shivaya",
+    lyricsHi:
+      "नागेन्द्रहाराय त्रिलोचनाय\nभस्माङ्गरागाय महेश्वराय\nनित्याय शुद्धाय दिगम्बराय\nतस्मै नकाराय नमः शिवाय",
+  },
+  {
+    id: "bhajan-bum-bum-bhole",
+    godId: "shiva",
+    godName: "Shiva",
+    godNameHi: "शिव",
+    title: "Bum Bum Bhole Kailashpati",
+    titleHi: "बम बम भोले कैलाशपति",
+    category: "bhajan",
+    audioUrl: "/assets/chanting/shiva.mp3",
+    hasLyrics: true,
+    lyricsEn:
+      "Bum Bum Bhole Kailashpati\nTrishul Dhari Shiv Parvati Pati\n\nDamru Bajave Bhola Mast Malanga\nJata Mein Biraje Pavana Ganga",
+    lyricsHi:
+      "बम बम भोले कैलाशपति\nत्रिशूल धारी शिव पार्वती पति\n\nडमरू बजावे भोला मस्त मलंगा\nजटा में बिराजे पावन गंगा",
   },
 
   // --- HANUMAN ---
@@ -1079,6 +1139,209 @@ export const seedSongs = [
       "Namah Krishnaya Nilaya Shitikantha Nibhaya Cha\nNamah Kalagni-Rupaya Kritantaya Cha Vai Namah\nNamo Nirmansa-Dehaya Dirgha-Shmashru-Jataya Cha\nNamo Vishala-Netraya Shushkodara Bhayakrite",
     lyricsHi:
       "नमः कृष्णाय नीलाय शितिकण्ठनिभाय च\nनमः कालाग्निरूपाय कृतान्ताय च वै नमः\nनमो निर्मांसदेहाय दीर्घश्मश्रुजटाय च\nनमो विशालनत्राय शुष्कोदर भयाकृते",
+  },
+
+  // --- DHANDHAN WALI DADI ---
+  {
+    id: "bhajan-dhandhan-dadi-aarti",
+    godId: "dhandhanwalidadi",
+    godName: "Dhandhan Wali Dadi",
+    godNameHi: "धनधन वाली दादी",
+    title: "Jai Dhandhan Wali Dadi Ji Aarti",
+    titleHi: "जय धनधन वाली दादी जी आरती",
+    category: "bhajan",
+    audioUrl: "/assets/chanting/durga.mp3",
+    hasLyrics: true,
+    lyricsEn:
+      "Jai Dhandhan Wali Dadi Maiya, Jai Dhandhan Sati Bhavani\nBhakt Janon Ke Kaaj Sanware, Teri Mahima Sabne Jani\n\nChunari Laal Suhani Sohe, Mathe Bindiya Pyari\nSankat Haran Mangal Karni, Dadi Sabse Nyari",
+    lyricsHi:
+      "जय धनधन वाली दादी मैया, जय धनधन सती भवानी\nभक्त जनों के काज संवारे, तेरी महिमा सबने जानी\n\nचुनरी लाल सुहानी सोहे, माथे बिंदिया प्यारी\nसंकट हरण मंगल करनी, दादी सबसे न्यारी",
+  },
+  {
+    id: "bhajan-dhandhan-dadi-vandana",
+    godId: "dhandhanwalidadi",
+    godName: "Dhandhan Wali Dadi",
+    godNameHi: "धनधन वाली दादी",
+    title: "Dhandhan Dadi Maa Kirpa Vandana",
+    titleHi: "धनधन दादी माँ कृपा वंदना",
+    category: "bhajan",
+    audioUrl: "/assets/chanting/durga.mp3",
+    hasLyrics: true,
+    lyricsEn:
+      "Dhandhan Dham Birajti Dadi, Bhakton Ki Rakhwali\nJo Bhi Aaye Dar Tere Maa, Jaye Na Kabhi Khali\n\nMangala Path Karein Jo Tera, Paavein Sukh Sampatti\nDhandhan Wali Dadi Maiya, Har Le Sab Vipatti",
+    lyricsHi:
+      "धनधन धाम बिराजती दादी, भक्तों की रखवाली\nजो भी आए दर तेरे माँ, जाए ना कभी खाली\n\nमंगला पाठ करें जो तेरा, पावें सुख संपत्ति\nधनधन वाली दादी मैया, हर ले सब विपत्ति",
+  },
+  {
+    id: "bhajan-dhandhan-dadi-stuti",
+    godId: "dhandhanwalidadi",
+    godName: "Dhandhan Wali Dadi",
+    godNameHi: "धनधन वाली दादी",
+    title: "Dhandhan Sati Maiya Stuti",
+    titleHi: "धनधन सती मैया स्तुति",
+    category: "bhajan",
+    audioUrl: "/assets/chanting/durga.mp3",
+    hasLyrics: true,
+    lyricsEn:
+      "Namo Namo Dhandhan Sati Dadi, Shakti Roopa Jagdamba\nKaruna Mayi Daya Ki Sagar, Kije Na Ab Vilamba\n\nCharan Sharan Mein Aaye Tere, De Do Bhakti Daan\nDhandhan Wali Dadi Maiya, Sabko Do Kalyan",
+    lyricsHi:
+      "नमो नमो धनधन सती दादी, शक्ति रूपा जगदंबा\nकरुणा मयी दया की सागर, कीजे ना अब विलंबा\n\nचरण शरण में आए तेरे, दे दो भक्ति दान\nधनधन वाली दादी मैया, सबको दो कल्याण",
+  },
+
+  // --- SHYAM BABA (KHATU SHYAM) ---
+  {
+    id: "bhajan-shyam-baba-aarti",
+    godId: "shyambaba",
+    godName: "Shyam Baba",
+    godNameHi: "श्याम बाबा",
+    title: "Om Jai Shri Shyam Hare (Khatu Shyam Aarti)",
+    titleHi: "ॐ जय श्री श्याम हरे (खाटू श्याम आरती)",
+    category: "bhajan",
+    audioUrl: "/assets/chanting/radhakrishna.mp3",
+    hasLyrics: true,
+    lyricsEn:
+      "Om Jai Shri Shyam Hare, Baba Jai Shri Shyam Hare\nKhatu Dham Birajat, Anupam Roop Dhare\n\nRatan Jadit Singhasan, Sir Par Chanwar Dule\nTan Kesariya Bago, Kundal Shravan Jhule\n\nOm Jai Shri Shyam Hare",
+    lyricsHi:
+      "ॐ जय श्री श्याम हरे, बाबा जय श्री श्याम हरे\nखाटू धाम बिराजत, अनुपम रूप धरे\n\nरतन जड़ित सिंहासन, सिर पर चंवर डुले\nतन केसरिया बागो, कुण्डल श्रवण झूले\n\nॐ जय श्री श्याम हरे",
+  },
+  {
+    id: "bhajan-shyam-chalisa",
+    godId: "shyambaba",
+    godName: "Shyam Baba",
+    godNameHi: "श्याम बाबा",
+    title: "Shri Khatu Shyam Chalisa",
+    titleHi: "श्री खाटू श्याम चालीसा",
+    category: "bhajan",
+    audioUrl: "/assets/chanting/radhakrishna.mp3",
+    hasLyrics: true,
+    lyricsEn:
+      "Shri Guru Charan Dhyan Dhar, Sumirau Sita Ram\nShyam Charit Varnan Karun, Kripasindhu Gun Dham\n\nJai Jai Morvi Nandan Shyama, Khatu Nagari Ke Sukh Dhama\nBarbareek Tumhara Shishu Nama, Bal Buddhi Mein Sabse Mahaana",
+    lyricsHi:
+      "श्री गुरु चरण ध्यान धर, सुमिरौं सीता राम\nश्याम चरित वर्णन करूँ, कृपासिंधु गुण धाम\n\nजय जय मोर्वी नंदन श्यामा, खाटू नगरी के सुख धामा\nबर्बरीक तुम्हारा शिशु नामा, बल बुद्धि में सबसे महाना",
+  },
+  {
+    id: "bhajan-hare-ka-sahara",
+    godId: "shyambaba",
+    godName: "Shyam Baba",
+    godNameHi: "श्याम बाबा",
+    title: "Hare Ka Sahara Baba Shyam Hamara",
+    titleHi: "हारे का सहारा बाबा श्याम हमारा",
+    category: "bhajan",
+    audioUrl: "/assets/chanting/radhakrishna.mp3",
+    hasLyrics: true,
+    lyricsEn:
+      "Hare Ka Sahara Baba Shyam Hamara\nMorchhadi Lehraye Baba, Bigdi Banaye Sara\n\nSheesh Ke Dani Khatu Wale, Teri Leela Nyari\nEk Baar Jo Darshan Paave, Tar Jaye Sansari",
+    lyricsHi:
+      "हारे का सहारा बाबा श्याम हमारा\nमोरछड़ी लहराए बाबा, बिगड़ी बनाए सारा\n\nशीश के दानी खाटू वाले, तेरी लीला न्यारी\nएक बार जो दर्शन पावे, तर जाए संसारी",
+  },
+  {
+    id: "bhajan-kirtan-ki-hai-raat",
+    godId: "shyambaba",
+    godName: "Shyam Baba",
+    godNameHi: "श्याम बाबा",
+    title: "Kirtan Ki Hai Raat Baba Aaj Thane Aano Hai",
+    titleHi: "कीर्तन की है रात बाबा आज थाने आणो है",
+    category: "bhajan",
+    audioUrl: "/assets/chanting/radhakrishna.mp3",
+    hasLyrics: true,
+    lyricsEn:
+      "Kirtan Ki Hai Raat Baba Aaj Thane Aano Hai\nThane Aano Hai Baba, Bhaktan Ko Manano Hai\n\nPhoolon Se Singhasan Sajayo Khatu Wale Shyam\nBhor Bhaye Tak Gayeinge Hum Tera Pyara Naam",
+    lyricsHi:
+      "कीर्तन की है रात बाबा आज थाने आणो है\nथाने आणो है बाबा, भक्तां को मनाणो है\n\nफूलों से सिंहासन सजायो खाटू वाले श्याम\nभोर भये तक गाएंगे हम तेरा प्यारा नाम",
+  },
+
+  // --- RANI SATI DADI ---
+  {
+    id: "bhajan-rani-sati-aarti",
+    godId: "ranisatidadi",
+    godName: "Rani Sati Dadi",
+    godNameHi: "रानी सती दादी",
+    title: "Jai Shri Rani Sati Maiya Aarti",
+    titleHi: "जय श्री रानी सती मैया आरती",
+    category: "bhajan",
+    audioUrl: "/assets/chanting/lakshmi.mp3",
+    hasLyrics: true,
+    lyricsEn:
+      "Jai Shri Rani Sati Maiya, Jai Jhunjhunu Wali Dadi\nBhakta Janon Ki Palanhar, Teri Kripa Anadi\n\nKesar Tilak Viraje Mathe, Gale Mein Pushp Mala\nMangala Path Karein Sab Bhakta, Chamke Jyoti Ujala",
+    lyricsHi:
+      "जय श्री रानी सती मैया, जय झुंझुनूं वाली दादी\nभक्त जनों की पालनहार, तेरी कृपा अनादि\n\nकेसर तिलक विराजे माथे, गले में पुष्प माला\nमंगला पाठ करें सब भक्त, चमके ज्योति उजाला",
+  },
+  {
+    id: "bhajan-rani-sati-chalisa",
+    godId: "ranisatidadi",
+    godName: "Rani Sati Dadi",
+    godNameHi: "रानी सती दादी",
+    title: "Shri Rani Sati Dadi Chalisa",
+    titleHi: "श्री रानी सती दादी चालीसा",
+    category: "bhajan",
+    audioUrl: "/assets/chanting/lakshmi.mp3",
+    hasLyrics: true,
+    lyricsEn:
+      "Shri Ganapati Pad Nayi Sir, Dhari Dadi Ko Dhyan\nRani Sati Chalisa Padhat, Ho Sab Ka Kalyan\n\nJai Jai Narayani Sati Dadi, Jagdamba Avtar Anadi\nJhunjhunu Dham Suhavana Tera, Bhakta Lagate Charan Mein Dera",
+    lyricsHi:
+      "श्री गणपति पद नाय सिर, धरि दादी को ध्यान\nरानी सती चालीसा पढ़त, हो सब का कल्याण\n\nजय जय नारायणी सती दादी, जगदंबा अवतार अनादि\nझुंझुनूं धाम सुहावना तेरा, भक्त लगाते चरण में डेरा",
+  },
+  {
+    id: "bhajan-jhunjhunu-dadi-stuti",
+    godId: "ranisatidadi",
+    godName: "Rani Sati Dadi",
+    godNameHi: "रानी सती दादी",
+    title: "Jhunjhunu Wali Dadi Stuti",
+    titleHi: "झुंझुनूं वाली दादी स्तुति",
+    category: "bhajan",
+    audioUrl: "/assets/chanting/lakshmi.mp3",
+    hasLyrics: true,
+    lyricsEn:
+      "Namo Narayani Sati Bhavani, Jhunjhunu Nagar Nivasi\nDaya Drishti Rakho Sab Par, Kat-ti Janam Chaurasi",
+    lyricsHi:
+      "नमो नारायणी सती भवानी, झुंझुनूं नगर निवासी\nदया दृष्टि रखो सब पर, कटती जनम चौरासी",
+  },
+
+  // --- SALASAR BALAJI ---
+  {
+    id: "bhajan-salasar-balaji-aarti",
+    godId: "salasarbalaji",
+    godName: "Salasar Balaji",
+    godNameHi: "सालासर बालाजी",
+    title: "Jai Salasar Balaji Aarti",
+    titleHi: "जय सालासर बालाजी आरती",
+    category: "bhajan",
+    audioUrl: "/assets/chanting/hanuman.mp3",
+    hasLyrics: true,
+    lyricsEn:
+      "Aarti Kije Salasar Balaji Ki, Sankat Haran Anjani Lal Ki\nDadhi Muchh Sang Roop Suhana, Bhakton Ka Tumne Dukh Jana\n\nSindoor Chadhaye Jo Nar Nari, Khul Jaye Kismat Ki Kyari",
+    lyricsHi:
+      "आरती कीजै सालासर बालाजी की, संकट हरण अंजनी लाल की\nदाढ़ी मूंछ संग रूप सुहाना, भक्तों का तुमने दुःख जाना\n\nसिंदूर चढ़ाए जो नर नारी, खुल जाए किस्मत की क्यारी",
+  },
+  {
+    id: "bhajan-salasar-balaji-vandana",
+    godId: "salasarbalaji",
+    godName: "Salasar Balaji",
+    godNameHi: "सालासर बालाजी",
+    title: "Salasar Dham Biraje Balaji",
+    titleHi: "सालासर धाम बिराजे बालाजी",
+    category: "bhajan",
+    audioUrl: "/assets/chanting/hanuman.mp3",
+    hasLyrics: true,
+    lyricsEn:
+      "Salasar Dham Biraje Balaji, Mohan Das Ke Pyare\nDhwaja Nariyal Jo Bhi Chadhaye, Ho Jaye Waare Nyare\n\nPawan Putra Balbuddhi Vidhata, Ram Naam Ke Rasiya\nSalasar Mein Bhakt Bulayein, Aao More Basiya",
+    lyricsHi:
+      "सालासर धाम बिराजे बालाजी, मोहनदास के प्यारे\nध्वजा नारियल जो भी चढ़ाए, हो जाए वारे न्यारे\n\nपवन पुत्र बल बुद्धि विधाता, राम नाम के रसिया\nसालासर में भक्त बुलाएं, आओ मोरे बसिया",
+  },
+  {
+    id: "bhajan-salasar-balaji-chalisa-stuti",
+    godId: "salasarbalaji",
+    godName: "Salasar Balaji",
+    godNameHi: "सालासर बालाजी",
+    title: "Salasar Balaji Sankat Mochan Stuti",
+    titleHi: "सालासर बालाजी संकट मोचन स्तुति",
+    category: "bhajan",
+    audioUrl: "/assets/chanting/hanuman.mp3",
+    hasLyrics: true,
+    lyricsEn:
+      "Jai Hanumat Salasar Dham, Sankat Katein Japat Prabhu Naam\nAnjani Nandan Mahabal Dayi, Bhaktan Ke Tum Sada Sahai",
+    lyricsHi:
+      "जय हनुमत सालासर धाम, संकट कटें जपत प्रभु नाम\nअंजनी नंदन महाबल दाई, भक्तन के तुम सदा सहाई",
   },
 
   // =========================================================

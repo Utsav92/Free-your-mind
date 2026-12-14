@@ -1,3 +1,4 @@
+import { allCollections } from "../data/collections.js";
 import { gods } from "../data/gods.js";
 import {
   createSong,
@@ -57,11 +58,25 @@ function formatTime(sec) {
 }
 
 function getGodImage(godId) {
-  return gods.find((g) => g.id === godId)?.image || "/assets/images/radhakrishna-cover.jpg";
+  return (
+    allCollections.find((g) => g.id === godId)?.image ||
+    "/assets/images/radhakrishna-cover.jpg"
+  );
+}
+
+function getDarshanGodId(godId) {
+  if (gods.some((g) => g.id === godId)) return godId;
+  const map = {
+    dhandhanwalidadi: "durga",
+    shyambaba: "radhakrishna",
+    ranisatidadi: "lakshmi",
+    salasarbalaji: "hanuman",
+  };
+  return map[godId] || "radhakrishna";
 }
 
 function populateSelects() {
-  gods.forEach((g) => {
+  allCollections.forEach((g) => {
     const opt1 = document.createElement("option");
     opt1.value = g.id;
     opt1.textContent = g.name;
@@ -82,7 +97,7 @@ function renderReader(song) {
 
   readerActions.innerHTML = "";
   const darshanA = document.createElement("a");
-  darshanA.href = `./darshan.html?god=${encodeURIComponent(song.godId)}`;
+  darshanA.href = `./darshan.html?god=${encodeURIComponent(getDarshanGodId(song.godId))}`;
   darshanA.className = "nav-pill primary";
   darshanA.textContent = lang === "hi" ? "3D दर्शन खोलें ↗" : "View in 3D Darshan ↗";
   readerActions.appendChild(darshanA);
@@ -105,7 +120,7 @@ function updatePlayerUI() {
   const godLabel = lang === "hi" ? activeSong.godNameHi : activeSong.godName;
   playerSub.textContent = `${godLabel} · ${activeSong.category}`;
   playerToggle.textContent = !audio.paused && audio.src ? "⏸" : "▶";
-  openIn3DBtn.href = `./darshan.html?god=${encodeURIComponent(activeSong.godId)}`;
+  openIn3DBtn.href = `./darshan.html?god=${encodeURIComponent(getDarshanGodId(activeSong.godId))}`;
 }
 
 function applyFilters() {
